@@ -1,0 +1,635 @@
+/* THE Unhinged AZ Podcast. Neon at dusk: the palette is sampled from Chris's own sign art
+   (neon red, Arizona blue, white script) over a Sonoran sunset. */
+:root{
+  --night:#0c0608; --ink:#130a0d; --panel:#1b1014; --panel-2:#24151b; --line:#3a2229;
+  --red:#ff2e2e; --red-deep:#c3121b; --blue:#2f6bff; --blue-neon:#5b8dff;
+  --white:#fff7f0; --dusk:#ff7a3c; --amber:#8fb3ff; --plum:#4a2640;
+  --text:#f6ece7; --muted:#dccbc4;
+  --head:"Anton",Impact,"Arial Narrow Bold",sans-serif;
+  --varsity:"Graduate",Georgia,serif;
+  --script:"Permanent Marker","Comic Sans MS",cursive;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --glow-red:0 0 2px #ff2e2e,0 0 12px #ff2e2e99,0 0 28px #ff2e2e44;
+  --glow-blue:0 0 2px #5b8dff,0 0 12px #2f6bff99,0 0 28px #2f6bff44;
+  --glow-white:0 0 4px #fff,0 0 12px #fff8,0 0 28px #5b8dff66;
+  --r:14px; --max:1180px;
+}
+*{box-sizing:border-box;text-wrap:pretty}
+h1,h2,h3,.balance{text-wrap:balance}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--text);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:10px 14px;z-index:99}
+.skip:focus{left:12px;top:12px}
+
+/* Dusk sky that sinks into night as the page scrolls */
+.sky{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(120% 70% at 50% 0%,#ff7a3c 0%,#b8423a 26%,#4a2640 52%,#0c0608 80%)}
+.sky::after{content:"";position:absolute;inset:0;background:var(--night);opacity:var(--night-o,0);transition:opacity .2s linear}
+
+/* Header */
+.top{position:sticky;top:0;z-index:40;background:#0c0608e6;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:52px;width:auto;border-radius:10px}
+.brand span{font:400 15px/1.1 var(--varsity);letter-spacing:.04em;color:var(--white)}
+.brand span b{display:block;color:var(--red);font-weight:400;text-shadow:0 0 10px #ff2e2e99}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{text-align:center;font:600 15px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:12px 12px;border-radius:999px;color:var(--text)}
+.nav a:hover,.nav a[aria-current=page]{color:#fff;text-shadow:var(--glow-red)}
+.nav a.cta{background:var(--red);color:#fff;box-shadow:0 0 18px #ff2e2e88;text-shadow:none;margin-left:6px}
+.nav a.cta:hover{background:#ff4747}
+.burger{display:none;background:none;border:1px solid #ffffff33;color:#fff;border-radius:10px;width:46px;height:46px;font-size:22px;cursor:pointer}
+@media(max-width:900px){
+  .burger{display:block}
+  .nav{position:fixed;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;background:#0c0608f7;padding:12px 16px 20px;gap:4px;transform:translateY(-120%);visibility:hidden;transition:transform .3s ease,visibility .3s;border-bottom:1px solid #ffffff1a}
+  .nav.open{transform:none;visibility:visible}
+  .nav a{padding:16px 14px;text-align:center;font-size:16px}
+  .nav a.cta{margin:8px 0 0}
+  .brand span{font-size:13px}
+}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font:700 16px/1.1 var(--body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 0 22px #ff2e2e77}
+.btn-red:hover{box-shadow:0 0 34px #ff2e2eaa}
+.btn-ghost{border-color:#fff;color:#fff;background:#0c060866}
+.btn-ghost:hover{box-shadow:var(--glow-white)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 0 22px #2f6bff77}
+
+/* Type */
+.kicker{font:400 14px/1.2 var(--varsity);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+.h2{font:400 clamp(38px,6vw,72px)/1 var(--head);text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px;color:#fff}
+.h2 em{font-style:normal;display:block;color:var(--red);text-shadow:var(--glow-red)}
+.h2 .blue{color:var(--blue-neon);text-shadow:var(--glow-blue)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--text);max-width:720px}
+.script{font-family:var(--script);color:var(--white);text-shadow:var(--glow-white)}
+section{padding:96px 0;position:relative}
+@media(max-width:700px){section{padding:68px 0}}
+
+/* HERO. The sign lights up. */
+.hero{min-height:calc(100svh - 72px);display:grid;place-items:center;padding:28px 0 40px;overflow:hidden}
+.hero .stage{position:relative;width:min(1100px,94vw,calc((100svh - 360px) * 1.7778));min-width:min(560px,94vw);aspect-ratio:16/9;border-radius:22px;overflow:hidden;box-shadow:0 30px 90px #000a}
+.hero .stage picture,.hero .stage img{width:100%;height:100%;object-fit:cover}
+.hero .stage img{animation:ignite 2.4s steps(1,end) .3s both}
+.hero .halo{position:absolute;inset:-10%;background:radial-gradient(40% 36% at 50% 52%,#ff2e2e55,transparent 70%);mix-blend-mode:screen;animation:hum 4s ease-in-out 2.8s infinite;opacity:0;pointer-events:none}
+@keyframes ignite{
+  0%{filter:brightness(.18) saturate(.2)}
+  12%{filter:brightness(.9) saturate(1.1)}
+  16%{filter:brightness(.22) saturate(.3)}
+  30%{filter:brightness(1) saturate(1.15)}
+  34%{filter:brightness(.35) saturate(.5)}
+  40%,100%{filter:brightness(1.05) saturate(1.15)}
+}
+@keyframes hum{0%,100%{opacity:.55}50%{opacity:1}}
+.hero .copy{text-align:center;margin-top:22px;max-width:900px;padding:0 16px}
+.hero h1{font:400 clamp(40px,6.4vw,84px)/.98 var(--head);text-transform:uppercase;margin:0 0 16px;color:#fff}
+.hero h1 span{display:block}
+@media(min-width:701px){.hero h1 span:nth-child(-n+2){display:inline}.hero h1 span:first-child::after{content:" "}}
+.hero h1 .r{color:var(--red);text-shadow:var(--glow-red)}
+.hero .copy{max-width:1000px}
+.hero .sub{font-size:clamp(18px,1.6vw,21px);margin:0 auto 26px}
+.hero .sub span{display:block;text-wrap:balance}
+@media(min-width:960px){.hero .sub span{white-space:nowrap}}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.onair{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:12px;margin:0 0 18px;padding:14px 18px;min-height:44px;border:2px solid var(--red);border-radius:10px;font:400 14px/1 var(--varsity);letter-spacing:.14em;color:#fff;text-decoration:none;box-shadow:0 0 14px #ff2e2e66,inset 0 0 12px #ff2e2e44;background:#0c0608aa}
+.onair i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:700px){
+  .hero{min-height:auto;padding-top:18px}
+  .hero .stage{aspect-ratio:1/1;width:min(520px,92vw);min-width:0}
+  .hero h1{font-size:9.4vw}
+  .hero h1 .r{white-space:nowrap}
+  .onair{font-size:12px;letter-spacing:.08em;padding:9px 12px}
+}
+@media(max-width:400px){
+  /* The label wraps on a small phone, so the on-air dot sits above it and every line centers. */
+  .onair{flex-direction:column;gap:7px}
+}
+
+/* Floating guest brand names */
+.marquee{padding:34px 0;border-block:1px solid #ffffff14;background:#0c0608cc;overflow:hidden}
+.marquee .row{display:flex;gap:56px;width:max-content;animation:slide 38s linear infinite}
+.marquee .row.rev{animation-direction:reverse;animation-duration:44s;margin-top:18px}
+.marquee:hover .row{animation-play-state:paused}
+.marquee a{font:400 clamp(34px,5vw,58px)/1 var(--head);text-transform:uppercase;text-decoration:none;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px #ff6b6b;transition:color .25s,text-shadow .25s}
+.marquee .row.rev a{-webkit-text-stroke-color:#7ea4ff}
+.marquee a:hover,.marquee a:focus-visible{color:#fff;-webkit-text-stroke-color:#fff;text-shadow:var(--glow-red)}
+.marquee .row.rev a:hover{text-shadow:var(--glow-blue)}
+.marquee .dot{align-self:center;width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Episodes */
+.ep-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+.ep-grid .side{display:grid;gap:22px}
+@media(max-width:900px){.ep-grid{grid-template-columns:1fr}}
+.ep{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s,transform .25s}
+.ep:hover{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 30px #ff2e2e44;transform:translateY(-3px)}
+.ep .thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden}
+.ep .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ep:hover .thumb img{transform:scale(1.04)}
+.ep .play{position:absolute;inset:0;display:grid;place-items:center}
+.ep .play b{width:76px;height:76px;border-radius:50%;background:#ff2e2ee6;box-shadow:0 0 30px #ff2e2eaa;display:grid;place-items:center}
+.ep .play b::after{content:"";margin-left:6px;border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.ep .num{position:absolute;left:14px;top:14px;font:400 14px/1 var(--varsity);letter-spacing:.1em;background:#0c0608d9;border:1px solid #ffffff33;color:#fff;padding:8px 12px;border-radius:8px}
+.ep .num.new{border-color:var(--red);box-shadow:0 0 12px #ff2e2e88}
+.ep .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ep h3{font:400 clamp(24px,2.6vw,34px)/1.05 var(--head);text-transform:uppercase;margin:0;color:#fff}
+.ep .side h3{font-size:24px}
+.ep .meta{font:600 14px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.ep p{margin:0;color:var(--text)}
+.ep .links{margin-top:auto;padding-top:10px;display:flex;gap:18px;flex-wrap:wrap}
+.ep .links a,.ep .links button{font:700 15px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:none;border:0;padding:14px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:6px;text-decoration-thickness:2px}
+.feature .ep .play b{width:96px;height:96px}
+.ep-quad{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.ep-quad .ep h3{font-size:clamp(26px,2.4vw,32px)}
+@media(max-width:760px){.ep-quad{grid-template-columns:1fr}}
+.ep-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:#050203f2;display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb .frame{position:relative;width:min(1100px,100%);aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px var(--red),0 0 60px #ff2e2e66}
+.lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lb .x{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#0c0608;color:#fff;font-size:26px;cursor:pointer}
+.lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font:600 16px/1.3 var(--body);padding:0 70px}
+
+/* The why: the words light up as they cross the screen */
+.why{background:linear-gradient(#0c060800,#0c0608 18%,#0c0608 82%,#0c060800)}
+.why blockquote{margin:0;font:400 clamp(34px,5.4vw,68px)/1.08 var(--head);text-transform:uppercase}
+.why blockquote .w{color:#ffffff2e;transition:color .35s ease,text-shadow .35s ease}
+.why blockquote .w.on{color:#fff;text-shadow:0 0 18px #5b8dff55}
+.why blockquote .w.hot.on{--lit:var(--red);color:var(--red);text-shadow:var(--glow-red)}
+.why cite{display:block;margin-top:26px;font:400 28px/1 var(--script);color:var(--white);text-shadow:var(--glow-white);font-style:normal}
+
+/* Guests */
+.guests{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:800px){.guests{grid-template-columns:1fr}}
+.g{position:relative;background:var(--panel);border-radius:var(--r);padding:0;overflow:hidden;border:1px solid var(--line)}
+.g svg.tube{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.g svg.tube rect{fill:none;stroke:var(--red);stroke-width:2;filter:drop-shadow(0 0 6px #ff2e2e);stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s ease}
+.g:nth-child(even) svg.tube rect{stroke:var(--blue-neon);filter:drop-shadow(0 0 6px #2f6bff)}
+.g.lit svg.tube rect{stroke-dashoffset:0}
+.g img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.g .in{padding:22px 24px 26px}
+.g .biz{font:400 clamp(28px,3vw,38px)/1 var(--head);text-transform:uppercase;margin:0 0 6px;color:#fff}
+.g .who{font:600 15px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:0 0 12px}
+.g p{margin:0 0 12px}
+.g .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid #ffffff55;font:700 14px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#fff;text-align:center}
+.chip:hover{border-color:var(--red);box-shadow:0 0 14px #ff2e2e66}
+.chip.solid{background:var(--red);border-color:var(--red)}
+.offer{margin:16px 0 0;padding:14px 16px;border-radius:10px;border:1.5px dashed var(--amber);background:#5b8dff14;font-weight:600}
+.offer b{color:var(--amber)}
+
+/* Spotlight page long cards */
+.spot{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start;padding:64px 0;border-top:1px solid #ffffff14}
+.spot:nth-of-type(even){grid-template-columns:1.1fr 1fr}
+.spot:nth-of-type(even) .media{order:2}
+@media(max-width:900px){.spot,.spot:nth-of-type(even){grid-template-columns:1fr;gap:24px}.spot:nth-of-type(even) .media{order:0}}
+.spot .media{position:sticky;top:96px}
+@media(max-width:900px){.spot .media{position:static}}
+.spot .media .ep{margin:0}
+.spot h2{font:400 clamp(30px,8vw,52px)/1 var(--head);text-transform:uppercase;margin:0 0 6px;color:#fff}
+.spot ul{padding-left:20px;margin:0 0 16px}
+.spot li{margin:6px 0}
+.spot blockquote{margin:20px 0;padding:6px 0 6px 20px;border-left:4px solid var(--red);font:400 24px/1.35 var(--script);color:var(--white)}
+
+/* Quotes band */
+.quotes{background:#0c0608;overflow:hidden}
+.q-stage{position:relative;min-height:320px;display:grid;place-items:center;text-align:center}
+.q{position:absolute;inset:0;display:grid;place-content:center;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease;padding:0 10px}
+.q.on{opacity:1;transform:none}
+.q p{font:400 clamp(34px,5vw,64px)/1.05 var(--head);text-transform:uppercase;margin:0 0 18px;color:#fff}
+.q p em{font-style:normal;display:block;color:var(--red);text-shadow:var(--glow-red)}
+.q small{font:600 16px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.q-dots{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.q-dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.q-dots button::after{content:"";width:12px;height:12px;border-radius:50%;background:#ffffff44}
+.q-dots button[aria-current=true]::after{background:var(--red);box-shadow:0 0 10px var(--red)}
+
+/* Community callout */
+.cause{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;background:linear-gradient(135deg,#2a1320,#150a0e);border:1px solid #ffffff1f;border-radius:22px;padding:40px}
+@media(max-width:900px){.cause{grid-template-columns:1fr;padding:26px}}
+.count{display:flex;gap:12px}
+.count div{flex:1;background:#0c0608;border:1px solid #ffffff22;border-radius:12px;padding:16px 8px;text-align:center}
+.count b{display:block;font:400 clamp(34px,4vw,48px)/1 var(--head);color:#fff;text-shadow:var(--glow-blue)}
+.count span{font:600 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* Doors */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.doors{grid-template-columns:1fr}}
+.door{display:flex;flex-direction:column;gap:10px;padding:30px 26px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:box-shadow .25s,border-color .25s,transform .25s}
+.door:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 0 30px #ff2e2e44}
+.door:nth-child(2):hover{border-color:var(--blue-neon);box-shadow:0 0 30px #2f6bff55}
+.door h3{font:400 34px/1 var(--head);text-transform:uppercase;margin:0;color:#fff}
+.door p{margin:0}
+.door span{margin-top:auto;padding-top:10px;font:700 15px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.door:nth-child(2) span{color:var(--blue-neon)}
+
+/* Form */
+.formwrap{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start}
+@media(max-width:900px){.formwrap{grid-template-columns:1fr}}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px}
+@media(max-width:600px){.form{padding:20px}}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;border:0;padding:0}
+.pick legend{font:600 15px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+@media(max-width:600px){.pick{grid-template-columns:1fr}}
+.pick label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:12px;border-radius:12px;border:1.5px solid #ffffff44;font:700 15px/1.2 var(--body);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pick label:has(input:checked){border-color:var(--red);background:#ff2e2e22;box-shadow:0 0 16px #ff2e2e55}
+.pick label:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.field label{font:600 15px/1.2 var(--body);color:#fff}
+.field input,.field select,.field textarea{font:400 17px/1.4 var(--body);color:#fff;background:#0c0608;border:1.5px solid #ffffff44;border-radius:10px;padding:13px 14px;min-height:50px;width:100%}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px #ff2e2e44}
+.field .bad{border-color:#ff8a8a}
+.checks{display:grid;gap:10px;margin:4px 0 16px}
+.checks label{display:flex;gap:12px;align-items:flex-start;font-weight:500;cursor:pointer}
+.checks input{width:22px;height:22px;margin-top:2px;accent-color:var(--red)}
+.err{display:none;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#ff2e2e22;border:1px solid #ff8a8a;font-weight:600}
+.err.show{display:block}
+.done{display:none;text-align:center;padding:20px 6px}
+.done.show{display:block}
+.done h3{font:400 40px/1 var(--head);text-transform:uppercase;margin:0 0 10px;color:#fff;text-shadow:var(--glow-red)}
+.demo-note{font-size:15px;color:var(--muted);margin-top:14px}
+[data-only]{display:none}
+[data-only].show{display:block}
+
+/* About */
+.host{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+@media(max-width:900px){.host{grid-template-columns:1fr}}
+.host img{border-radius:18px;box-shadow:0 0 0 2px var(--red),0 0 40px #ff2e2e44}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+@media(max-width:800px){.facts{grid-template-columns:1fr}}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.facts b{display:block;font:400 26px/1.05 var(--head);text-transform:uppercase;color:#fff;margin-bottom:8px}
+
+/* Page hero for inner pages */
+.phero{padding:80px 0 40px}
+.phero h1{font:400 clamp(46px,7vw,92px)/.95 var(--head);text-transform:uppercase;margin:0 0 16px;color:#fff}
+.phero h1 em{font-style:normal;display:block;color:var(--red);text-shadow:var(--glow-red)}
+
+/* Footer */
+.foot{background:#070304;border-top:1px solid #ffffff1a;padding:56px 0 34px;margin-top:40px}
+.foot .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+@media(max-width:800px){.foot .cols{grid-template-columns:1fr}}
+.foot h4{font:400 14px/1 var(--varsity);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+.foot a{display:inline-block;padding:10px 0;min-height:44px;text-decoration:none}
+.foot a:hover{text-shadow:var(--glow-red)}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot .fine{margin-top:34px;padding-top:20px;border-top:1px solid #ffffff14;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.foot .fine a{text-decoration:underline}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero .stage img{filter:none}
+  .marquee .row{flex-wrap:wrap;width:auto;justify-content:center}
+  .why blockquote .w{color:#fff}
+  .g svg.tube rect{stroke-dashoffset:0}
+}
+
+/* ===== GOLDEN HOUR. The night stays; light falls on the guests. =====
+   Joseph 9/29: full daylight went too far the other way. The page keeps its dusk and neon,
+   and the lighter elements are the things the show exists to light up: the guests, the doors,
+   the form. */
+:root{--cream:#fffdfb;--cream-2:#ffeedd;--ink-d:#1c1114;--ink-d2:#3a2a2e;--rust:#1d4ed8;--red-d:#d4151c;--blue-d:#1f55e0;--edge:#e9dfda}
+.dawn{display:none}
+.day{background:radial-gradient(70% 55% at 50% 0%,#ff2e2e22,transparent 70%),radial-gradient(50% 40% at 90% 100%,#5b8dff1f,transparent 70%)}
+.why.day{background:radial-gradient(70% 60% at 50% 0%,#ff2e2e2a,transparent 70%),linear-gradient(#0c060800,#1a0c12cc 20%,#1a0c12cc 80%,#0c060800)}
+
+/* guest cards: lit up, cream on dusk */
+.g{background:var(--cream);border:1px solid var(--edge);box-shadow:0 20px 50px #0008,0 0 0 1px #ffffff10}
+.g .biz{color:var(--ink-d)}
+.g .who{color:var(--rust)}
+.g p{color:var(--ink-d)}
+.g .chip{border-color:#1c111455;color:var(--ink-d)}
+.g .chip.solid{background:var(--red-d);border-color:var(--red-d);color:#fff}
+.g .chip:hover{border-color:var(--red-d);box-shadow:0 6px 16px #d4151c30}
+.g.links .chip{background:var(--red);border-color:var(--red);color:#fff}
+.g.links .chip:hover{background:var(--red-d);border-color:var(--red-d);box-shadow:0 6px 16px #ff2e2e55}
+.g .offer{background:#eef3ff;border-color:#1f55e0;color:var(--ink-d)}
+.g .offer b{color:var(--rust)}
+
+/* quotes: a sunset band */
+/* The show's own colors: black, white, red and blue from the sign (Joseph 9/29: no orange, no pink, no mauve). */
+.quotes.day{background:radial-gradient(60% 80% at 50% 50%,#c3121b 0%,transparent 78%),linear-gradient(115deg,#e0242c 0%,#b3121b 40%,#7a0b12 75%,#2a0508 100%)}
+.quotes.day .q p{color:#fff;text-shadow:0 2px 18px #0004}
+.quotes.day .q p em{color:#fff;text-shadow:none}
+.quotes.day .q small{color:#fff;opacity:.95}
+.quotes.day .kicker{color:#fff}
+.quotes.day .q-dots button::after{background:#ffffff66}
+.quotes.day .q-dots button[aria-current=true]::after{background:#fff;box-shadow:0 0 10px #fff}
+
+/* the cause: a warmer plum panel */
+.day .cause{background:linear-gradient(135deg,#3a0a10,#160709 60%,#2a080d);border:1px solid #ff2e2e66;box-shadow:0 0 40px #ff2e2e22}
+
+/* doors: cream cards with a colored top */
+.door{background:var(--cream);border:1px solid var(--edge);border-top:6px solid var(--red-d);box-shadow:0 18px 44px #0008}
+.door:nth-child(2){border-top-color:var(--blue-d)}
+.door:nth-child(3){border-top-color:#1a0c10}
+.door h3{color:var(--ink-d)}
+.door p{color:var(--ink-d)}
+.door span{color:var(--red-d)}
+.door:nth-child(2) span{color:var(--blue-d)}
+.door:nth-child(3) span{color:var(--ink-d)}
+.door:hover,.door:nth-child(2):hover{border-color:var(--edge);box-shadow:0 24px 50px #000a,0 0 30px #ff2e2e33}
+.door:nth-child(2){border-top-color:var(--blue-d)}
+
+/* about and form page cards */
+.facts div{background:var(--cream);border:1px solid var(--edge)}
+.facts div,.facts b{color:var(--ink-d)}
+.form{background:var(--cream);border:1px solid var(--edge);box-shadow:0 24px 60px #0009}
+.pick legend{color:var(--rust)}
+.pick label{border-color:#1c111440;color:var(--ink-d)}
+.pick label:has(input:checked){border-color:var(--red-d);background:#ffe4e1;box-shadow:0 0 0 3px #d4151c22}
+.field label{color:var(--ink-d)}
+.field input,.field select,.field textarea{background:#fffdf9;color:var(--ink-d);border-color:#cdb7a5}
+.field input::placeholder,.field textarea::placeholder{color:#6d5a52}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red-d);box-shadow:0 0 0 3px #d4151c26}
+.field .bad{border-color:var(--red-d)}
+.checks label{color:var(--ink-d)}
+.form .err{background:#ffe4e1;border-color:var(--red-d);color:var(--ink-d)}
+.form p{color:var(--ink-d)}
+.done h3{color:var(--red-d);text-shadow:none}
+.demo-note{color:var(--ink-d2)}
+
+/* Bear waits past the neon sign on phones */
+html.bear-wait chat-widget{opacity:0;pointer-events:none;transition:opacity .3s}
+/* 10/1: Joseph, same as Chris's and Modern Lending's sites: on desktop every section fits one laptop
+   screen below the menu. Spacing, headings and media scale with the screen height. Phones unchanged. */
+@media (min-width:1061px){
+  section{padding:clamp(24px,4.6vh,64px) 0}
+  .h2{font-size:clamp(32px,min(3.6vw,6.6vh),60px);margin-bottom:10px}
+  .lead{font-size:17px}
+  .section-head{margin-bottom:clamp(14px,2.6vh,28px)}
+  .hero{min-height:calc(100svh - 73px);padding:14px 0 18px}
+  .stage{width:min(1100px,94vw,calc((100svh - 330px) * 1.7778));min-width:0}
+  .copy{margin-top:12px}
+  .hero h1{font-size:clamp(34px,min(4.4vw,7.6vh),76px);margin-bottom:8px}
+  .marquee{padding:18px 0}
+  .ep-quad{grid-template-columns:repeat(4,1fr);gap:16px}
+  .ep-quad .ep h3{font-size:clamp(19px,min(1.6vw,3vh),26px)}
+  .ep .body{padding:12px 14px 14px;gap:5px}
+  .ep .meta{font-size:12px}
+  .why blockquote{font-size:clamp(28px,min(3.8vw,7vh),60px)}
+  .guests{grid-template-columns:repeat(4,1fr);gap:16px}
+  .q-stage{min-height:min(260px,36vh)}
+  .cause{padding:24px 28px;gap:26px}
+  .cause img{max-height:min(380px,52vh);width:100%;object-fit:cover}
+  .door{padding:18px 18px;gap:6px}
+  .doors{gap:14px}
+  .spot{padding:clamp(20px,4vh,48px) 0;gap:30px}
+  .spot h2{font-size:clamp(28px,min(3vw,5.6vh),48px)}
+  .phero{padding:clamp(36px,6vh,72px) 0 clamp(18px,3vh,36px)}
+}
+@media (min-width:1061px){
+  .stage{width:min(1100px,94vw,calc((100svh - 420px) * 1.7778))}
+  .hero h1{font-size:clamp(30px,min(3.8vw,6.6vh),66px)}
+  .hero .sub{font-size:16px;margin:4px 0 10px}
+  .hero .onair{margin-bottom:8px}
+  .g .in p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .g img{max-height:min(150px,20vh);width:100%;object-fit:cover}
+  .g .in{padding:14px 16px}
+  .spot > div:not(.media){column-count:2;column-gap:28px;font-size:15px}
+  .spot > div:not(.media) > .kicker,.spot > div:not(.media) > h2,.spot > div:not(.media) > .who{column-span:all}
+  .spot > div:not(.media) p,.spot > div:not(.media) blockquote,.spot > div:not(.media) ul{break-inside:avoid-column;margin-top:0}
+  .spot{grid-template-columns:.8fr 1.4fr}
+}
+@media (min-width:1061px){
+  .hero .stage{width:min(1100px,94vw,calc((100svh - 420px) * 1.7778));min-width:0}
+  .latest{padding:18px 0}
+  .g .biz{font-size:clamp(18px,1.5vw,24px);line-height:1.05}
+  .g .who{font-size:13px;margin:2px 0 4px}
+  .g .go{gap:6px;margin-top:8px}
+  .g .go a{padding:5px 10px;font-size:12.5px;min-height:32px}
+}
+@media (min-width:1061px){
+  #latest{padding:18px 0}
+  .g .go .chip{padding:5px 10px;font-size:12px;min-height:30px;line-height:1.2}
+  .g .in > p:not(.who){font-size:14px;line-height:1.45;margin:0}
+}
+@media (min-width:1061px){
+  section:has(.guests){padding:18px 0}
+  section:has(.guests) .section-head{margin-bottom:12px}
+  .g img{max-height:min(118px,16.5vh)}
+}
+@media (min-width:1061px){
+  .g img{max-height:min(112px,15.5vh)}
+  .spot{padding:16px 0;gap:26px}
+  .spot > div:not(.media){font-size:14px;line-height:1.45}
+  .spot > div:not(.media) p,.spot > div:not(.media) ul{margin-bottom:10px}
+  .spot > div:not(.media) blockquote{margin:0 0 10px;font-size:17px}
+  .spot ul li{margin:2px 0}
+  .spot .offer{padding:10px 12px;margin-bottom:10px}
+}
+@media (min-width:1061px){
+  section:has(form.form){padding:16px 0}
+  .form{padding:16px 20px}
+  .field{margin-bottom:8px;gap:3px}
+  .field input,.field select,.field textarea{padding:7px 12px;font-size:15px}
+  .field textarea{min-height:64px;height:64px}
+  .facts{gap:10px;margin-top:16px}
+  .facts div{padding:12px 16px}
+  .form .pick{margin-bottom:8px}
+}
+@media (min-width:1061px){
+  .facts{gap:8px;margin-top:12px}
+  .facts div{padding:10px 14px;font-size:14px;line-height:1.4}
+  .facts div b,.facts div strong,.facts div h3{font-size:16px;margin-bottom:2px}
+  section:has(form.form) .lead{font-size:16px}
+}
+/* 10/1: Joseph, the Why section is centered and its three lines balanced, so no short last line */
+.why .wrap{text-align:center}
+.why blockquote{text-wrap:balance;max-width:1100px;margin-left:auto;margin-right:auto}
+/* 10/1: Joseph, every section also FILLS its screen on a computer. Each content section is at least
+   one full screen tall below the sticky menu (--hdr, measured by site.js) with its content centered,
+   and the episode and guest cards grow with the screen so the fill is content, not empty space.
+   Text-only strips keep their own height with generous padding. Page banners (.phero), the hero and
+   the guest name marquee are exempt. Phones unchanged. */
+@media (min-width:1061px){
+  .hero{min-height:calc(100svh - var(--hdr,73px))}
+  main > section:not(.hero):not(.phero):not(.marquee):has(.grid,[class*="grid"],article,img,figure,form,.card,iframe,ul,input,.cause,.doors),
+  main .spot{min-height:calc(100svh - var(--hdr,73px));display:grid;align-content:center}
+  main > section:not(.hero):not(.phero):not(.marquee):has(.grid,[class*="grid"],article,img,figure,form,.card,iframe,ul,input,.cause,.doors) > .wrap{width:100%}
+  main > section:not(.hero):not(.phero):not(.marquee):not(:has(.grid,[class*="grid"],article,img,figure,form,.card,iframe,ul,input,.cause,.doors)){
+    padding-block:clamp(48px,9vh,110px)}
+  /* Episode and guest cards grow into a taller screen: the row widens with the screen height. */
+  main > section:has(.ep-quad,.guests,.ep-list) > .wrap{max-width:min(calc(100vw - 64px),clamp(1180px,calc((100svh - var(--hdr,73px)) * 2.4 - 330px),1720px))}
+  .g img{max-height:clamp(112px,calc((100svh - var(--hdr,73px)) * .36 - 115px),240px)}
+  /* Two clips are one row of two large cards, not two small cards in a row of three. */
+  .ep-list:has(> .ep:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+  .ep-list .ep .thumb{max-height:clamp(200px,calc((100svh - var(--hdr,73px)) * .5 - 50px),340px)}
+}
+/* 10/2: Joseph, the sign is the hero, over Chris's own desert sunset (his files from unhingedazpodcast.com).
+   The sign floats free with a neon glow and still ignites on load. Under it sit the Episode badge and the two
+   buttons; on desktop the headline takes the left and the two lines of copy the right. */
+.hero{background:
+  linear-gradient(180deg,#0000 0,#0000 62%,#0b0508f0 100%),
+  url(assets/hero-desert.jpg) center 38%/cover no-repeat #120708}
+@media(max-width:700px){.hero{background:linear-gradient(180deg,#0000 0,#0000 40%,#0b0508f5 78%),url(assets/hero-desert-sm.jpg) center top/cover no-repeat #120708}}
+.hero .stage{aspect-ratio:auto;border-radius:0;overflow:visible;box-shadow:none;background:none}
+.hero .stage picture{display:block;filter:drop-shadow(0 0 22px #ff1e1e8c) drop-shadow(0 18px 40px #000c)}
+.hero .stage img{width:100%;height:auto;object-fit:contain}
+.hero .halo{inset:-6% -4%}
+@media (min-width:1061px){
+  /* Stacked and centered under a big sign (Joseph 10/2: copy on the sides "won't work"). */
+  .hero{display:grid;place-items:initial;grid-template-columns:1fr auto auto 1fr;justify-items:center;align-content:center;
+    grid-template-areas:". stage stage ." ". h1 h1 ." ". sub sub ." ". onair actions .";row-gap:10px;column-gap:14px;padding:12px clamp(20px,3vw,56px) 16px;
+    background:
+      radial-gradient(60% 55% at 50% 40%,#0000 0,#0000 55%,#0007 100%),
+      linear-gradient(180deg,#0000 0,#0000 48%,#0b0508cc 78%,#0b0508f2 100%),
+      url(assets/hero-desert.jpg) center 40%/cover no-repeat #120708}
+  .hero .copy{display:contents}
+  .hero .stage{grid-area:stage;width:auto;min-width:0}
+  .hero .stage img{height:min(calc(100svh - 73px - 238px),600px);width:auto;max-width:70vw}
+  .hero h1{grid-area:h1;margin:0;text-align:center;font-size:clamp(30px,min(3.4vw,6.8vh),56px);white-space:nowrap;text-shadow:0 2px 18px #000}
+  .hero h1 span,.hero h1 span:nth-child(-n+2){display:inline}
+  .hero h1 span:first-child::after,.hero h1 span:nth-child(2)::after{content:" "}
+  .hero .sub{grid-area:sub;margin:0;text-align:center;font-size:clamp(16px,1.25vw,19px);color:#fff;text-shadow:0 2px 14px #000}
+  .hero .sub span{white-space:nowrap}
+  .hero .onair{grid-area:onair;justify-self:end;align-self:center;margin:0}
+  .hero .actions{grid-area:actions;justify-self:start;justify-content:flex-start;flex-wrap:nowrap}
+}
+/* 10/2: Joseph, on phones the hero copy is too much. The two lines of description come off the phone hero,
+   and "Real people. Real stories." sits on one line above the red line. */
+@media(max-width:700px){
+  .hero .sub{display:none}
+  .hero h1{font-size:min(8.1vw,44px);margin-bottom:22px}
+  .hero h1 span:nth-child(-n+2){display:inline}
+  .hero h1 span:first-child::after{content:" "}
+}
+
+/* ===== 10/2: the six cinematic sections (Joseph: "build all six"). Each one plays on his neon sign. ===== */
+
+/* 1. Episode cards: the neon border flickers on, card by card, then the card tilts toward the cursor */
+@keyframes tubeOn{
+  0%,9%,15%,27%,33%{border-color:var(--line);box-shadow:none}
+  10%,14%,28%,32%{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 28px #ff2e2e77}
+  45%,100%{border-color:#ff2e2ea6;box-shadow:0 0 0 1px #ff2e2ea6,0 0 20px #ff2e2e3d}}
+.ep.lit{border-color:#ff2e2ea6;box-shadow:0 0 0 1px #ff2e2ea6,0 0 20px #ff2e2e3d;
+  animation:tubeOn 1.5s linear backwards;animation-delay:calc(var(--i,0) * .28s + .15s)}
+.ep::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#ff2e2e2e,transparent 70%)}
+.ep:hover::after{opacity:1}
+
+/* 2. Why this show exists: dark neon tubes that energize word by word, the red words buzz on last */
+.why blockquote .w{color:transparent;-webkit-text-stroke:1px #ffffff38;transition:none}
+.why blockquote .w.on{--lit:#fff;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 18px #5b8dff66;animation:wordOn .55s steps(1,end) both}
+.why blockquote .w.hot{-webkit-text-stroke-color:#ff2e2e55}
+.why blockquote .w.hot.on{--lit:var(--red);color:var(--red);text-shadow:var(--glow-red);animation:wordOn .9s steps(1,end) both,buzz 3.2s ease-in-out .9s infinite}
+@keyframes wordOn{0%{color:#ffffff26;text-shadow:none}18%{color:var(--lit)}30%{color:#ffffff26;text-shadow:none}55%{color:var(--lit)}}
+@keyframes buzz{0%,100%{text-shadow:var(--glow-red)}50%{text-shadow:0 0 2px #ff2e2e,0 0 18px #ff2e2ecc,0 0 44px #ff2e2e66}}
+
+/* 4. The countdown: digits roll like an odometer */
+.count b{line-height:1}
+.odo{display:inline-flex;height:1em;overflow:hidden;vertical-align:top}
+.odo .col{display:block;height:1em;overflow:hidden}
+.odo .strip{display:flex;flex-direction:column;transition:transform 1.4s cubic-bezier(.2,.85,.25,1)}
+.odo .strip span{display:block;height:1em;line-height:1em;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 5. Get Unhinged: each door has a studio ON AIR light that clicks on, and its button throws sparks */
+.door{position:relative}
+.doors .door .air{position:absolute;top:16px;right:16px;margin:0;padding:6px 9px;font:400 12px/1 var(--varsity);letter-spacing:.18em;
+  text-transform:uppercase;color:#1c111466;border:2px solid #1c111433;border-radius:6px;background:transparent;transition:none}
+.doors .door:hover .air,.doors .door:focus-visible .air,.doors .door.live .air{color:#fff;border-color:var(--red-d,#d4151c);background:var(--red-d,#d4151c);
+  box-shadow:0 0 18px #ff2e2eaa,0 0 4px #ff2e2e;animation:airOn .5s steps(1,end)}
+@keyframes airOn{0%,30%{background:transparent;color:#1c111466;box-shadow:none}15%,45%{background:var(--red-d,#d4151c);color:#fff}}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:200;background:#fff;box-shadow:0 0 10px var(--red),0 0 4px #fff}
+
+/* 6. Section labels glitch like a broadcast signal as they come in */
+@keyframes kglitch{
+  0%{text-shadow:-3px 0 var(--red),3px 0 var(--blue-neon);transform:translateX(-2px)}
+  20%{text-shadow:2px 0 var(--red),-2px 0 var(--blue-neon);transform:translateX(2px);clip-path:inset(0 0 45% 0)}
+  40%{text-shadow:-2px 0 var(--red),2px 0 var(--blue-neon);transform:translateX(-1px);clip-path:inset(40% 0 0 0)}
+  60%{text-shadow:1px 0 var(--red),-1px 0 var(--blue-neon);transform:none;clip-path:none}
+  100%{text-shadow:none;transform:none}}
+.kicker.glitch{animation:kglitch .6s steps(2,end) 1}
+
+@media (prefers-reduced-motion:reduce){
+  .ep.lit,.why blockquote .w.on,.why blockquote .w.hot.on,.doors .door .air,.kicker.glitch{animation:none!important}
+  .odo .strip{transition:none}
+}
+/* the digit wheels keep the big number type, not the small label type */
+.count .odo,.count .odo span{font:inherit;letter-spacing:0;text-transform:none;color:inherit}
+/* the ON AIR light mounts on the card's top edge, so it never crowds the heading */
+.doors .door .air{top:-15px;right:18px;background:var(--cream,#fff7f0)}
+
+/* accessibility launcher in the show red, cookie notice and its settings button */
+:root{--a11y-brand:#d4151c;--a11y-brand-ink:#ffffff}
+.ck{position:fixed;left:16px;right:16px;bottom:92px;max-width:560px;margin:0 auto;background:var(--cream);color:var(--ink-d);border:1px solid var(--edge);border-top:5px solid var(--red-d);border-radius:12px;padding:16px 18px;box-shadow:0 12px 40px #000a;z-index:9998}
+.ck[hidden]{display:none}
+.ck h2{font:400 22px/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-d);margin:0 0 8px}
+.ck p{margin:0 0 10px;font-size:15px;line-height:1.5;color:var(--ink-d)}
+.ck a{color:var(--blue-d);font-weight:700}
+.ck-act{display:flex;gap:10px;flex-wrap:wrap}
+.ck .ck-btn{min-height:44px;padding:10px 22px;font-size:14px;background:var(--red-d);color:#fff}
+.ck .ck-btn[data-ck="decline"]{background:#fff;color:var(--ink-d);border-color:var(--ink-d)}
+.ck-icon{position:fixed;left:28px;bottom:92px;width:44px;height:44px;border-radius:50%;border:2px solid #000;background:#fff;z-index:9997;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ck-icon svg{width:22px;height:22px;fill:var(--ink-d)}
+.policy{max-width:760px}
+.policy h2{font:400 clamp(24px,2.4vw,32px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:28px 0 10px}
+.policy p{font-size:17px;line-height:1.6;margin:0 0 14px}
+
+/* 10/9/2026, Joseph: the newest episode is the feature, like Wheel Life, with sponsor spots built in.
+   Eight website spots: four beside the featured episode, a banner under it, a banner on Episodes,
+   a banner on Guests, and a presenting sponsor strip on every page. */
+.feat-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.8fr) minmax(150px,1fr);gap:18px;align-items:stretch}
+.ad-col{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+.ad{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px;border-radius:var(--r);background:var(--cream);color:var(--ink-d);border:2px dashed var(--red-d);text-decoration:none;transition:box-shadow .25s,border-color .25s}
+.ad:hover{border-style:solid;box-shadow:0 0 24px #ff2e2e55}
+.ad small{font:700 12px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d)}
+.ad b{font:400 clamp(20px,1.7vw,26px)/1.05 var(--head);text-transform:uppercase;color:var(--ink-d)}
+.ad span{font:700 13px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--red-d)}
+.feat .feat-cap{display:flex;justify-content:space-between;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:12px 18px 14px}
+.feat .feat-cap h3{font-size:clamp(24px,2.2vw,32px)}
+.feat .feat-cap .links{margin-top:0;padding-top:0}
+.feat .play b{width:96px;height:96px}
+.ad-banner{flex-direction:row;flex-wrap:wrap;gap:6px 22px;min-height:70px;padding:12px 16px;margin:0 0 18px}
+.phero .ad-banner{margin:24px 0 0}
+.ep-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(min-width:901px){.ep-row .ep p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.present{padding:30px 0 0}
+.ad-strip{flex-direction:row;flex-wrap:wrap;gap:6px 22px;min-height:70px}
+@media(max-width:900px){
+  .feat-row{grid-template-columns:1fr}
+  .feat-row .feat{order:-1}
+  .ad-col{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .ad-tile{min-height:120px}
+  .ep-row{grid-template-columns:1fr}
+}
+
+/* The featured episode alone, while no sponsor spot is sold: centered, sized to fit a laptop screen. */
+.feat-solo{max-width:min(100%,calc((100svh - var(--hdr,73px) - 240px) * 1.7778),980px);margin:0 auto}
+@media(max-width:900px){.feat-solo{max-width:100%}}
+
+/* Sponsor preview, Joseph 10/13/2026: no spot around the featured episode; home banners sit in the breaks
+   between sections. */
+.adsec{padding:28px 0}
+.adsec .ad-banner{margin:0}
+
+/* Sponsor preview, Joseph 10/14/2026: two spots in the break below the featured episode, and one on each
+   side of the Heard at the Table loop. */
+.ad-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ad-pair .ad-banner{margin:0;min-height:110px}
+.q-sides{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2.6fr) minmax(170px,1fr);gap:28px;align-items:center}
+.q-mid{min-width:0}
+.ad-side{min-height:220px}
+@media(max-width:900px){
+  .q-sides{grid-template-columns:1fr 1fr;gap:16px}
+  .q-mid{grid-column:1/-1;order:-1}
+  .ad-side{min-height:120px}
+}
+@media(max-width:600px){.ad-pair{grid-template-columns:1fr}}

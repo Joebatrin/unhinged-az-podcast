@@ -1,0 +1,96 @@
+{
+  "_note": "Newest first. The home page shows the HOME_SLOTS newest full episodes; every older episode moves to episodes.html. Each episode appears on the site exactly once. Clips are separate and live on the episodes page.",
+  "episodes": [
+    {
+      "id": "8Uy1BbRClXk",
+      "num": 7,
+      "date": "2026-10-28",
+      "minutes": 32,
+      "title": "Jennifer Turner-Jones",
+      "guest": "Jennifer Turner-Jones",
+      "business": "Southern Arizona Book Heroes",
+      "slug": "southern-arizona-book-heroes",
+      "line": "Taken from her home at 13 with only the clothes she was wearing, she found her escape on a shelter bookshelf. Now her nonprofit puts books in first responder vehicles across Arizona."
+    },
+    {
+      "id": "OfMuT1V_yBQ",
+      "num": 6,
+      "date": "2026-10-08",
+      "minutes": 36,
+      "title": "Sheila Chonis",
+      "guest": "Sheila Chonis",
+      "business": "Team Lizzie Bell",
+      "slug": "team-lizzie-bell",
+      "line": "Forty years in Tucson real estate, a second act as the matchmaker who connects people to the right agent anywhere in the world, and the nonprofit that shows up for families in the first 72 hours."
+    },
+    {
+      "id": "8XwPs2e22o4",
+      "num": 5,
+      "date": "2026-10-01",
+      "minutes": 37,
+      "title": "Prolific Footballers Academy",
+      "guest": "Coaches Jay and Julian",
+      "business": "Prolific Footballers Academy",
+      "slug": "prolific-footballers-academy",
+      "line": "Two Tucson coaches turned a college class assignment into a soccer academy, and they want to build good human beings, not just players."
+    },
+    {
+      "id": "zHGxRomLkqw",
+      "num": 4,
+      "date": "2026-09-23",
+      "minutes": 34,
+      "title": "Gayle Petrillo",
+      "guest": "Gayle Petrillo, MBA",
+      "business": "First Impressions",
+      "slug": "first-impressions",
+      "line": "A burn survivor at two and a half, invisible for decades, and now a career and confidence coach who tells a room of strangers exactly what happened."
+    },
+    {
+      "id": "OVoxAJy_Rug",
+      "num": 3,
+      "date": "2026-09-16",
+      "minutes": 29,
+      "title": "Old Pueblo Painting",
+      "guest": "Anthony Rivers",
+      "business": "Old Pueblo Painters LLC",
+      "slug": "old-pueblo-painters",
+      "line": "A wildland firefighter who started a paint company at 19 with his fire season savings, a truck and a list of business plans."
+    },
+    {
+      "id": "NvUwSdRMows",
+      "num": 2,
+      "date": "2026-08-27",
+      "minutes": 35,
+      "title": "Elhadj Ndoye: From Senegal to Tucson",
+      "guest": "Elhadj Ndoye",
+      "business": "The Forgotten Children",
+      "slug": "the-forgotten-children",
+      "line": "From Senegal to a University of Arizona business degree, a banking career, a 21 string kora, and a boarding school for children thousands of miles away."
+    },
+    {
+      "id": "KOi52np3VFE",
+      "num": 1,
+      "date": "2026-08-23",
+      "minutes": 32,
+      "title": "Behind Trident: Business, Tucson and the Story Behind the Brand",
+      "guest": "Nelson Miller, Jason and Danny",
+      "business": "Trident Bar & Grill",
+      "slug": "trident-bar-and-grill",
+      "line": "Twenty five years of Tucson's neighborhood bar, from sending checks to make payroll to the chicken tenders the regulars would not let them change."
+    }
+  ],
+  "clips": [
+    {
+      "id": "uzJAinpn10s",
+      "date": "2026-08-28",
+      "seconds": 24,
+      "title": "Clip from Episode 1, Trident Bar & Grill"
+    },
+    {
+      "id": "4_od4MeQmN0",
+      "date": "2026-08-28",
+      "seconds": 13,
+      "title": "Clip from Episode 2, Elhadj Ndoye"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Be a Guest, Nominate or Advertise | THE Unhinged AZ Podcast</title>
+<meta name="description" content="Pitch your story, nominate an Arizona business or cause, or ask for the advertising packages on THE Unhinged AZ Podcast.">
+<link rel="canonical" href="https://unhinged-az-podcast.vercel.app/get-unhinged.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Be a Guest, Nominate or Advertise | THE Unhinged AZ Podcast">
+<meta property="og:description" content="Pitch your story, nominate an Arizona business or cause, or ask for the advertising packages on THE Unhinged AZ Podcast.">
+<meta property="og:image" content="https://unhinged-az-podcast.vercel.app/assets/hero-sign.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0608">
+<link rel="icon" href="assets/favicon.png">
+<meta name="twitter:image" content="https://unhinged-az-podcast.vercel.app/assets/hero-sign.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Graduate&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=40">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="THE Unhinged AZ Podcast, home"><img src="assets/logo-sign-sm.jpg" alt="THE Unhinged AZ Podcast neon sign logo" width="73" height="52"><span>THE Unhinged<b>AZ Podcast</b></span></a>
+  <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu">&#9776;</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html">Home</a><a href="episodes.html">Episodes</a><a href="guests.html">Guests</a><a href="about.html">About</a>
+    <a class="cta" href="get-unhinged.html" aria-current="page">Be on the show</a>
+  </nav>
+</div></header>
+<main id="main">
+
+<section class="phero" style="padding-bottom:10px"><div class="wrap">
+  <p class="kicker">Get Unhinged</p>
+  <h1>Pull up<em>a chair.</em></h1>
+</div></section>
+<section style="padding-top:20px"><div class="wrap formwrap">
+  <div>
+    <p class="lead">Chris is looking for Arizona business owners, entrepreneurs, nonprofits, creators and people with a story worth hearing. Pick what you are here for and tell us about it.</p>
+    <div class="facts" style="grid-template-columns:1fr;margin-top:26px">
+      <div><b>Be a guest</b>Tell the story behind what you built. Guests get an episode, a spotlight on this site with links to their business, and a push from the show.</div>
+      <div><b>Nominate someone</b>Know a business owner or a cause Arizona should hear about? Send their name and why.</div>
+      <div><b>Advertise</b>Showcase your business during the podcast. Chris will send the current advertising packages.</div>
+    </div>
+    <p style="margin-top:22px">Prefer email? Write to <a href="mailto:theunhingedaz@gmail.com">theunhingedaz@gmail.com</a> and Chris will get back to you.</p>
+  </div>
+  <div>
+  <form class="form getu" novalidate>
+    <fieldset class="pick"><legend>I want to</legend>
+      <label><input type="radio" name="kind" value="guest" checked id="guest">Be a guest</label>
+      <label><input type="radio" name="kind" value="nominate" id="nominate">Nominate someone</label>
+      <label><input type="radio" name="kind" value="advertise" id="advertise">Advertise</label>
+    </fieldset>
+    <p class="err" role="alert"></p>
+    <div class="two">
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required data-label="your name"></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required data-label="a valid email"></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="f-phone">Mobile phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="f-city">Where in Arizona</label><select id="f-city" name="city"><option>Tucson</option><option>Phoenix and the Valley</option><option>Somewhere else in Arizona</option><option>Outside Arizona</option></select></div>
+    </div>
+    <div data-only="guest advertise">
+      <div class="two">
+        <div class="field"><label for="f-biz">Business or organization</label><input id="f-biz" name="business" autocomplete="organization" required data-label="your business or organization"></div>
+        <div class="field"><label for="f-web">Website or social</label><input id="f-web" name="website" placeholder="Optional"></div>
+      </div>
+    </div>
+    <div data-only="nominate">
+      <div class="two">
+        <div class="field"><label for="f-nom">Who should Chris talk to?</label><input id="f-nom" name="nominee" required data-label="who you are nominating"></div>
+        <div class="field"><label for="f-nombiz">Their business or cause</label><input id="f-nombiz" name="nominee_business" placeholder="Optional"></div>
+      </div>
+    </div>
+    <div data-only="guest"><div class="field"><label for="f-story">What's the story?</label><textarea id="f-story" name="story" required data-label="a few lines about your story" placeholder="How you started, what almost broke you, what you are proud of."></textarea></div></div>
+    <div data-only="nominate"><div class="field"><label for="f-why">Why should Arizona hear from them?</label><textarea id="f-why" name="why" required data-label="why Arizona should hear from them"></textarea></div></div>
+    <div data-only="advertise">
+      <p style="margin:0 0 8px;font-weight:600">What are you interested in?</p>
+      <div class="checks">
+        <label><input type="checkbox" name="interest" value="episode">A mention during an episode</label>
+        <label><input type="checkbox" name="interest" value="segment">Sponsoring a segment or an episode</label>
+        <label><input type="checkbox" name="interest" value="site">A spotlight on this website</label>
+        <label><input type="checkbox" name="interest" value="event">An event or promotion of your own</label>
+      </div>
+      <div class="field"><label for="f-promo">What would you like to promote?</label><textarea id="f-promo" name="promote" required data-label="what you would like to promote"></textarea></div>
+    </div>
+    <button class="btn btn-red" type="submit" style="width:100%">Pitch my story</button>
+    <p class="demo-note">Demo form. In the live site this goes straight to Chris and the show's inbox.</p>
+  </form>
+  <div class="done form" tabindex="-1" role="status"><h3>Got it.</h3><p data-msg></p><p class="demo-note">Demo. Nothing was sent.</p><a class="btn btn-ghost" href="episodes.html" style="margin-top:14px">Watch an episode</a></div>
+  </div>
+</div></section>
+
+</main>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Episode player"><button class="x" aria-label="Close the player">&#10005;</button><div class="frame"></div><p class="cap"></p></div>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div>
+      <img src="assets/badge.png" alt="THE Unhinged AZ Podcast" width="90" height="90" style="border-radius:50%;margin-bottom:14px">
+      <p>Real people. Real stories. No rehearsed answers. The stories behind the small businesses, nonprofits and people of Arizona, told from Tucson.</p>
+    </div>
+    <div><h4>The show</h4><ul>
+      <li><a href="episodes.html">Every episode</a></li><li><a href="guests.html">Guest spotlights</a></li><li><a href="about.html">About the show</a></li>
+      <li><a href="https://www.youtube.com/@THEUnhingedAZ" target="_blank" rel="noopener">Subscribe on YouTube</a></li></ul></div>
+    <div><h4>Get Unhinged</h4><ul>
+      <li><a href="get-unhinged.html#guest">Be a guest</a></li><li><a href="get-unhinged.html#nominate">Nominate someone</a></li><li><a href="get-unhinged.html#advertise">Advertise your business</a></li>
+      <li><a href="mailto:theunhingedaz@gmail.com">Email the show</a></li></ul></div>
+  </div>
+  <div class="fine"><span>&copy; 2026 THE Unhinged AZ Podcast. Tucson, Arizona.</span><span><a href="cookies.html">Cookie Policy</a> &middot; <a href="https://expandaisolutions.com" target="_blank" rel="noopener">Site by Expand AI Business Solutions</a></span></div>
+</div></footer>
+<script src="site.js?v=8" defer></script>
+<script src="agent.js?v=1" defer></script>
+<script src="cookie-consent.js?v=2" defer></script>
+<script src="accessibility-widget.js?v=1" defer></script>
+</body>
+</html>
