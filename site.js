@@ -190,12 +190,30 @@
       }
       err.classList.remove('show');
       var k = form.querySelector('input[name=kind]:checked').value;
-      var done = document.querySelector('.done');
-      done.querySelector('[data-msg]').textContent = k === 'advertise'
-        ? 'Chris will send the current advertising packages and set up a time to talk.'
-        : k === 'nominate' ? 'Chris reads every nomination. If they are a fit, he will reach out to them and mention you sent them.'
-        : 'Chris reads every pitch himself. If your story fits the show, he will reach out to set a recording date.';
-      form.hidden = true; done.classList.add('show'); done.focus();
+      var fields = {};
+      form.querySelectorAll('input,select,textarea').forEach(function (f) {
+        if (f.disabled || !f.name) return;
+        if ((f.type === 'radio' || f.type === 'checkbox') && !f.checked) return;
+        var v = f.value.trim(); if (!v) return;
+        fields[f.name] = fields[f.name] ? fields[f.name] + ', ' + v : v;
+      });
+      var sb = form.querySelector('button[type=submit]'); sb.disabled = true;
+      // Saved to the CRM and emailed to the show and Chris right away (Joseph 11/10).
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: fields }) })
+        .then(function (r) { if (!r.ok) throw new Error('save'); })
+        .then(function () {
+          var done = document.querySelector('.done');
+          done.querySelector('[data-msg]').textContent = k === 'advertise'
+            ? 'Chris will send the current advertising packages and set up a time to talk.'
+            : k === 'nominate' ? 'Chris reads every nomination. If they are a fit, he will reach out to them and mention you sent them.'
+            : 'Chris reads every pitch himself. If your story fits the show, he will reach out to set a recording date.';
+          form.hidden = true; done.classList.add('show'); done.focus();
+        })
+        .catch(function () {
+          sb.disabled = false;
+          err.textContent = 'That did not go through. Please try again, or email theunhingedaz@gmail.com.';
+          err.classList.add('show');
+        });
     });
   }
 

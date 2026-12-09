@@ -20,15 +20,43 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "episodes.json"
 CHANNEL = "https://www.youtube.com/@THEUnhingedAZ"
-SITE = "https://unhinged-az-podcast.vercel.app"
+# SEO switches, 11/8/2026. THE ONE LAUNCH SWITCH: set ON_LAUNCH_DOMAIN = True the day this build replaces the WordPress
+# site on unhingedazpodcast.com. Every canonical, og:url, JSON-LD url and sitemap URL follows SITE.
+LAUNCH_DOMAIN = "https://unhingedazpodcast.com"
+BUILD_DOMAIN = "https://unhinged-az-podcast.vercel.app"
+ON_LAUNCH_DOMAIN = False
+SITE = LAUNCH_DOMAIN if ON_LAUNCH_DOMAIN else BUILD_DOMAIN
+# Images in og tags and JSON-LD load from the Vercel host, which keeps serving after the domain moves.
+IMG = BUILD_DOMAIN
+# INDEXABLE = False writes robots.txt "Disallow: /" and a noindex meta on every page. The vercel.app build has been
+# indexable since 9/29/2026 (no robots.txt, no noindex), so True keeps today's live behavior. The sponsor preview
+# (--ads) is never indexable.
+INDEXABLE = True
 EMAIL = "theunhingedaz@gmail.com"
+SOCIAL = [CHANNEL, "https://www.instagram.com/theunhingedazpodcast", "https://www.facebook.com/share/19UPg7Pz9W/"]
+BRAND = "THE Unhinged AZ Podcast"
 HOME_SLOTS = 4
 # Sponsor spots stay off the live site until one is sold (Joseph, 10/9/2026). The layout with every
 # spot shown lives on the sponsor preview site, built with: python src/build.py --ads
 SHOW_ADS = "--ads" in sys.argv
+if SHOW_ADS:
+    INDEXABLE = False
 PRESENT = '<div class="present"><div class="wrap"><a class="ad ad-strip" href="get-unhinged.html#advertise"><small>Presenting sponsor &middot; spot 6, on every page</small><b>THE Unhinged AZ Podcast is presented by your business</b><span>Advertise on the show</span></a></div></div>'
 
 GUESTS = {
+    "dent-busters": {
+        "biz": "Dent Busters",
+        "who": "Justin and Michael, Tucson auto body and paintless dent repair.",
+        "short": "Arizona's original paintless dent repair company, serving Tucson since 1990.",
+        "links": [("Visit Dent Busters", "https://www.dent-busters.com"), ("Call 520-882-9300", "tel:+15208829300"), ("Instagram", "https://www.instagram.com/dentbustersofaz/"), ("Facebook", "https://www.facebook.com/DentBustersofAz")],
+        "story": [
+            "Dent Busters has served Tucson since 1990, and Justin and Michael talk about what decades in the auto repair business have taught them about trust, reputation and taking care of customers.",
+            "They explain why most people do not realize a dent can often be fixed without sanding or repainting, how paintless dent repair came to Southern Arizona, and what hail damage and insurance claims look like from the shop floor.",
+            "They also cover the changes they have seen across Tucson, what separates a great repair from a bad one, and how a locally owned shop stays in business for more than three decades.",
+        ],
+        "helps": ["Paintless dent repair", "Hail damage", "Minor body and paint", "Collision repair", "Insurance assistance", "2002 N Stone Ave, Tucson, AZ 85705"],
+        "quote": "Got a dent or a ding? Who y'all gonna ring?",
+    },
     "southern-arizona-book-heroes": {
         "biz": "Southern Arizona Book Heroes",
         "who": "Jennifer Turner-Jones, founder and Executive Director.",
@@ -127,6 +155,7 @@ GUESTS = {
 }
 
 QUOTES = [
+    ("Got a dent", "or a ding?", "Dent Busters, Episode 8", "Got a dent or a ding? Who y'all gonna ring?"),
     ("They are seen.", "They do matter.", "Jennifer Turner-Jones, Southern Arizona Book Heroes, Episode 7", "We want them to feel like they are seen and that they do matter."),
     ("Once you're family,", "you're always family.", "Sheila Chonis, Team Lizzie Bell, Episode 6", ""),
     ("We want to build", "good human beings.", "Prolific Footballers Academy, Episode 5", ""),
@@ -149,7 +178,25 @@ def nice_date(iso):
     return d.strftime("%B ") + str(d.day) + d.strftime(", %Y")
 
 
-def head(title, desc, path, extra="", day=False):
+def page_url(path):
+    return f"{SITE}/{'' if path == 'index.html' else path}"
+
+
+def ld(*blocks):
+    """JSON-LD in one @graph block. json.dumps output is valid JSON by construction; '</' is escaped for the script tag."""
+    data = {"@context": "https://schema.org", "@graph": list(blocks)}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+
+
+def crumbs(*trail):
+    """BreadcrumbList from (name, path) pairs, home first."""
+    items = [("Home", "index.html")] + list(trail)
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": page_url(p)} for i, (n, p) in enumerate(items)]}
+
+
+def head(title, desc, path, extra="", day=False, image="assets/hero-sign.jpg", og_type="website"):
+    robots = "" if INDEXABLE else '<meta name="robots" content="noindex, nofollow">\n'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -157,17 +204,23 @@ def head(title, desc, path, extra="", day=False):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{SITE}/{'' if path == 'index.html' else path}">
-<meta property="og:type" content="website">
+{robots}<link rel="canonical" href="{page_url(path)}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}/assets/hero-sign.jpg">
+<meta property="og:url" content="{page_url(path)}">
+<meta property="og:image" content="{IMG}/{image}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{IMG}/{image}">
 <meta name="theme-color" content="#0c0608">
 <link rel="icon" href="assets/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Graduate&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=40">
+<link rel="stylesheet" href="site.css?v=43">
 {extra}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -232,23 +285,51 @@ def ep_card(ep, feature=False, newest=False, guest_link=True):
 </article>"""
 
 
-def jsonld(eps):
-    data = {
-        "@context": "https://schema.org",
-        "@type": "PodcastSeries",
-        "name": "THE Unhinged AZ Podcast",
-        "description": "Stories of the small businesses, nonprofits and people of Arizona, hosted by Chris Decker.",
-        "author": {"@type": "Person", "name": "Chris Decker"},
-        "sameAs": [CHANNEL],
-        "episode": [{
-            "@type": "PodcastEpisode", "episodeNumber": x["num"], "name": x["title"], "datePublished": x["date"],
-            "url": f"https://www.youtube.com/watch?v={x['id']}",
-            "associatedMedia": {"@type": "VideoObject", "name": x["title"], "uploadDate": x["date"],
-                                "thumbnailUrl": f"https://i.ytimg.com/vi/{x['id']}/hqdefault.jpg", "embedUrl": f"https://www.youtube.com/embed/{x['id']}",
-                                "description": x["line"]},
-        } for x in eps],
-    }
-    return '<script type="application/ld+json">' + json.dumps(data) + "</script>\n"
+def ep_page(ep):
+    """The episode's own page, one per episode, so each episode can rank on its guest and business name."""
+    return f"episode-{ep['num']}-{ep['slug']}.html"
+
+
+HOST = {"@type": "Person", "@id": f"{SITE}/#host", "name": "Chris Decker", "url": page_url("about.html")}
+
+
+def org():
+    return {"@type": "Organization", "@id": f"{SITE}/#org", "name": BRAND, "url": page_url("index.html"),
+            "logo": {"@type": "ImageObject", "url": f"{IMG}/assets/badge.png", "width": 180, "height": 180},
+            "image": f"{IMG}/assets/hero-sign.jpg", "email": EMAIL, "sameAs": SOCIAL,
+            "address": {"@type": "PostalAddress", "addressLocality": "Tucson", "addressRegion": "AZ", "addressCountry": "US"},
+            "areaServed": {"@type": "State", "name": "Arizona"}}
+
+
+def website():
+    return {"@type": "WebSite", "@id": f"{SITE}/#website", "name": BRAND, "url": page_url("index.html"),
+            "inLanguage": "en-US", "publisher": {"@id": f"{SITE}/#org"}}
+
+
+def series(eps):
+    return {"@type": "PodcastSeries", "@id": f"{SITE}/#podcast", "name": BRAND, "url": page_url("index.html"),
+            "description": "Stories of the small businesses, nonprofits and people of Arizona, recorded in Tucson and hosted by Chris Decker.",
+            "image": f"{IMG}/assets/hero-sign.jpg", "inLanguage": "en-US", "author": HOST,
+            "publisher": {"@id": f"{SITE}/#org"}, "sameAs": [CHANNEL],
+            "episode": [{"@type": "PodcastEpisode", "@id": f"{page_url(ep_page(x))}#episode", "url": page_url(ep_page(x)),
+                         "name": f"Episode {x['num']}: {x['title']}", "episodeNumber": x["num"], "datePublished": x["date"]} for x in eps]}
+
+
+def episode_ld(ep):
+    g = GUESTS[ep["slug"]]
+    about = {"@type": "Organization", "name": g["biz"]}
+    site = next((u for t, u in g["links"] if t.startswith("Visit") and u.startswith("http")), None)
+    if site:
+        about["url"] = site
+    return {"@type": "PodcastEpisode", "@id": f"{page_url(ep_page(ep))}#episode", "url": page_url(ep_page(ep)),
+            "name": f"Episode {ep['num']}: {ep['title']}", "episodeNumber": ep["num"], "datePublished": ep["date"],
+            "description": ep["line"], "image": f"{IMG}/assets/ep-{ep['id']}.jpg", "inLanguage": "en-US",
+            "partOfSeries": {"@type": "PodcastSeries", "@id": f"{SITE}/#podcast", "name": BRAND, "url": page_url("index.html")},
+            "author": HOST, "about": about,
+            "associatedMedia": {"@type": "VideoObject", "name": f"Episode {ep['num']}: {ep['title']}", "description": ep["line"],
+                                "uploadDate": ep["date"], "duration": f"PT{ep['minutes']}M",
+                                "thumbnailUrl": [f"{IMG}/assets/ep-{ep['id']}.jpg", f"https://i.ytimg.com/vi/{ep['id']}/hqdefault.jpg"],
+                                "embedUrl": f"https://www.youtube.com/embed/{ep['id']}", "url": f"https://www.youtube.com/watch?v={ep['id']}"}}
 
 
 def marquee():
@@ -442,9 +523,9 @@ def build_home(eps):
 {('<section class="adsec"><div class="wrap">' + ad_banner("Home page banner", 2) + '</div></section>') if SHOW_ADS else ""}
 {doors()}
 """
-    return head("THE Unhinged AZ Podcast | Real Arizona Stories, Hosted by Chris Decker",
-                "Real people, real stories, no rehearsed answers. Chris Decker sits down with the small business owners, nonprofits and people of Tucson and Arizona.",
-                "index.html", jsonld(eps)) + body + foot()
+    return head("Tucson Small Business Podcast | THE Unhinged AZ Podcast",
+                "Real people, real stories, no rehearsed answers. Chris Decker sits down with Tucson and Arizona small business owners and nonprofits. Watch every episode.",
+                "index.html", ld(website(), org(), series(eps))) + body + foot()
 
 
 def guest_card(slug):
@@ -481,23 +562,33 @@ def build_episodes(eps, clips):
   <h2 class="h2" style="font-size:clamp(32px,4vw,48px)">Short clips</h2>
   <div class="ep-list">{clip_cards}</div>
 </div></section>
+{guide(eps)}
 {doors()}
 """
-    return head("Every Episode | THE Unhinged AZ Podcast",
-                "The full archive of THE Unhinged AZ Podcast with Chris Decker, plus short clips from the show.",
-                "episodes.html", jsonld(eps)) + body + foot()
+    return head("Tucson Podcast Episodes | THE Unhinged AZ Podcast",
+                "Watch every episode of THE Unhinged AZ Podcast from Tucson, Arizona: Chris Decker with local business owners and nonprofits, plus short clips from the show.",
+                "episodes.html", ld(crumbs(("Episodes", "episodes.html")), series(eps))) + body + foot()
 
 
-def build_guests(eps):
-    spots = []
-    for ep in eps:
-        g = GUESTS[ep["slug"]]
-        links = "".join(f'<a class="chip{" solid" if i == 0 else ""}" href="{u}"{"" if u.startswith("tel:") else " target=\"_blank\" rel=\"noopener\""}>{e(t)}</a>' for i, (t, u) in enumerate(g["links"]))
-        books = ""
-        if g.get("books"):
-            books = '<p style="margin-top:18px"><b>Her books:</b> ' + ", ".join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in g["books"]) + ".</p>"
-        offer = f'<p class="offer">{g["offer"]}</p>' if g.get("offer") else ""
-        spots.append(f"""<article class="spot" id="{ep['slug']}">
+def guide(eps):
+    """A plain list of every episode page with its real title, so no episode page is an orphan."""
+    rows = "".join(f'<li><a href="{ep_page(x)}">Episode {x["num"]}: {e(x["business"])}</a>'
+                   f'<span>{e(x["guest"])} &middot; {nice_date(x["date"])}</span></li>' for x in eps)
+    return f"""<section style="padding-top:0"><div class="wrap">
+  <h2 class="h2" style="font-size:clamp(32px,4vw,48px)">Episode guide</h2>
+  <ul class="guide">{rows}</ul>
+</div></section>"""
+
+
+def spot_html(ep, tag="article", anchor=True):
+    g = GUESTS[ep["slug"]]
+    links = "".join(f'<a class="chip{" solid" if i == 0 else ""}" href="{u}"{"" if u.startswith("tel:") else " target=\"_blank\" rel=\"noopener\""}>{e(t)}</a>' for i, (t, u) in enumerate(g["links"]))
+    books = ""
+    if g.get("books"):
+        books = '<p style="margin-top:18px"><b>Her books:</b> ' + ", ".join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in g["books"]) + ".</p>"
+    offer = f'<p class="offer">{g["offer"]}</p>' if g.get("offer") else ""
+    ident = f' id="{ep["slug"]}"' if anchor else ""
+    return f"""<{tag} class="spot"{ident}>
   <div class="media">{ep_card(ep, guest_link=False)}</div>
   <div>
     <p class="kicker">Episode {ep['num']} &middot; {nice_date(ep['date'])}</p>
@@ -509,7 +600,55 @@ def build_guests(eps):
     {offer}{books}
     <div class="g links" style="background:none;border:0;overflow:visible"><div class="go">{links}</div></div>
   </div>
-</article>""")
+</{tag}>"""
+
+
+def build_episode(ep, eps):
+    """One page per episode: the player card, the guest's story and links, and the episodes beside it."""
+    i = eps.index(ep)
+    near = [x for x in (eps[i - 1] if i > 0 else None, eps[i + 1] if i + 1 < len(eps) else None) if x]
+    nav = "".join(f'<li><a href="{ep_page(x)}">{"Newer" if x["num"] > ep["num"] else "Earlier"}: Episode {x["num"]}, {e(x["business"])}</a>'
+                  f'<span>{e(x["guest"])} &middot; {nice_date(x["date"])}</span></li>' for x in near)
+    body = f"""
+<section class="phero"><div class="wrap">
+  <p class="kicker">Episode {ep['num']} &middot; {nice_date(ep['date'])} &middot; {ep['minutes']} min</p>
+  <h1>{e(ep['business'])}</h1>
+  <p class="lead">{e(ep['line'])}</p>
+</div></section>
+<div class="wrap">{spot_html(ep, tag="section", anchor=False)}</div>
+<section style="padding-top:0"><div class="wrap">
+  <h2 class="h2" style="font-size:clamp(32px,4vw,48px)">More from the table</h2>
+  <ul class="guide">{nav}<li><a href="episodes.html">Every episode</a><span>The full archive and short clips</span></li></ul>
+</div></section>
+{doors()}
+"""
+    title = f"Ep {ep['num']}: {ep['business']} | {BRAND}"
+    if len(title) > 62:
+        title = f"Ep {ep['num']}: {ep['business']} | Unhinged AZ Podcast"
+    desc = (f"{ep['guest']} of {ep['business']} on Episode {ep['num']} of THE Unhinged AZ Podcast in Tucson, Arizona. "
+            f"Watch it and support the guest.")
+    return head(title, desc, ep_page(ep), ld(crumbs(("Episodes", "episodes.html"), (f"Episode {ep['num']}", ep_page(ep))), episode_ld(ep)),
+                day=True, image=f"assets/ep-{ep['id']}.jpg", og_type="video.episode") + body + foot()
+
+
+def sitemap(pages, eps):
+    today = datetime.date.today().isoformat()
+    newest = eps[0]["date"]
+    dated = {ep_page(x): x["date"] for x in eps}
+    for p in ("index.html", "episodes.html", "guests.html"):
+        dated[p] = newest
+    rows = "".join(f"  <url><loc>{page_url(p)}</loc><lastmod>{dated.get(p, today)}</lastmod></url>\n" for p in pages)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
+
+
+def robots():
+    if not INDEXABLE:
+        return "User-agent: *\nDisallow: /\n"
+    return f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
+
+
+def build_guests(eps):
+    spots = [spot_html(ep) for ep in eps]
     body = f"""
 <section class="phero"><div class="wrap">
   <p class="kicker">Guest spotlights</p>
@@ -520,16 +659,16 @@ def build_guests(eps):
 <div class="wrap">{''.join(spots)}</div>
 {doors()}
 """
-    return head("Guest Spotlights | THE Unhinged AZ Podcast",
-                "The Tucson businesses and causes featured on THE Unhinged AZ Podcast: Trident Bar & Grill, The Forgotten Children, Old Pueblo Painters and First Impressions.",
-                "guests.html", day=True) + body + foot()
+    return head("Tucson Guest Spotlights | THE Unhinged AZ Podcast",
+                f"Meet and support the Tucson businesses and nonprofits featured on THE Unhinged AZ Podcast, from {eps[0]['business']} to {eps[-1]['business']}.",
+                "guests.html", ld(crumbs(("Guests", "guests.html"))), day=True) + body + foot()
 
 
 def build_about():
     body = """
 <section class="phero"><div class="wrap">
   <p class="kicker">About the show</p>
-  <h1>Built to shine a light<em>on Arizona.</em></h1>
+  <h1>Shining a light<em>on Arizona.</em></h1>
   <p class="lead">THE Unhinged AZ Podcast was created to showcase the stories of the small businesses, nonprofits and people in Arizona's communities, and to be a pillar of support for them. The guests are business owners, entrepreneurs, creators, community leaders and local personalities. The questions are about what they built, what went wrong, what went right, and everything in between.</p>
 """ + (ad_banner("About page banner", 5) if SHOW_ADS else "") + """
 </div></section>
@@ -552,9 +691,9 @@ def build_about():
   <p style="margin-top:34px">Selena Santana joined Chris at the table for the first two episodes.</p>
 </div></section>
 """ + doors()
-    return head("About the Show and Host Chris Decker | THE Unhinged AZ Podcast",
-                "Why THE Unhinged AZ Podcast exists, and the host behind it, Chris Decker of Tucson, Arizona.",
-                "about.html", day=True) + body + foot()
+    return head("About Host Chris Decker | THE Unhinged AZ Podcast",
+                "Why THE Unhinged AZ Podcast exists and who hosts it: Chris Decker of Tucson, Arizona, putting local small businesses and nonprofits first. Meet the host.",
+                "about.html", ld(crumbs(("About", "about.html")), dict(HOST, homeLocation={"@type": "Place", "name": "Tucson, Arizona"})), day=True) + body + foot()
 
 
 def build_cookies():
@@ -580,8 +719,8 @@ def build_cookies():
 </div></section>
 """
     return head("Cookie Policy | THE Unhinged AZ Podcast",
-                "What THE Unhinged AZ Podcast website stores in your browser, and how to change it.",
-                "cookies.html", day=True) + body + foot()
+                "What THE Unhinged AZ Podcast website stores in your browser, when Google Analytics loads, and how to change or clear your choice at any time.",
+                "cookies.html", ld(crumbs(("Cookie Policy", "cookies.html"))), day=True) + body + foot()
 
 
 def build_form():
@@ -647,9 +786,9 @@ def build_form():
   </div>
 </div></section>
 """
-    return head("Be a Guest, Nominate or Advertise | THE Unhinged AZ Podcast",
-                "Pitch your story, nominate an Arizona business or cause, or ask for the advertising packages on THE Unhinged AZ Podcast.",
-                "get-unhinged.html", day=True) + body + foot()
+    return head("Be a Guest on a Tucson Podcast | THE Unhinged AZ Podcast",
+                "Pitch your story, nominate an Arizona business or cause, or ask for the advertising packages on THE Unhinged AZ Podcast, recorded in Tucson, Arizona.",
+                "get-unhinged.html", ld(crumbs(("Get Unhinged", "get-unhinged.html"))), day=True) + body + foot()
 
 
 def sync():
@@ -677,9 +816,14 @@ if __name__ == "__main__":
         "get-unhinged.html": build_form(),
         "cookies.html": build_cookies(),
     }
+    for ep in EPISODES:
+        pages[ep_page(ep)] = build_episode(ep, EPISODES)
     for name, text in pages.items():
         (ROOT / name).write_text(text, encoding="utf-8")
         print("wrote", name)
+    (ROOT / "sitemap.xml").write_text(sitemap(list(pages), EPISODES), encoding="utf-8")
+    (ROOT / "robots.txt").write_text(robots(), encoding="utf-8")
+    print(f"wrote sitemap.xml ({len(pages)} URLs) and robots.txt (indexable: {INDEXABLE}, site: {SITE})")
     on_home = [x["num"] for x in EPISODES[:HOME_SLOTS]]
     archived = [x["num"] for x in EPISODES[HOME_SLOTS:]]
     print(f"home: episodes {on_home}; archive: episodes {archived}")

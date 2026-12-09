@@ -2,6 +2,17 @@
   "_note": "Newest first. The home page shows the HOME_SLOTS newest full episodes; every older episode moves to episodes.html. Each episode appears on the site exactly once. Clips are separate and live on the episodes page.",
   "episodes": [
     {
+      "id": "TRknSTxa9i0",
+      "num": 8,
+      "date": "2026-12-09",
+      "minutes": 44,
+      "title": "Justin and Michael",
+      "guest": "Justin and Michael",
+      "business": "Dent Busters",
+      "slug": "dent-busters",
+      "line": "Tucson's original paintless dent repair shop since 1990, on trust, hail season and how a local shop lasts three decades."
+    },
+    {
       "id": "8Uy1BbRClXk",
       "num": 7,
       "date": "2026-10-28",

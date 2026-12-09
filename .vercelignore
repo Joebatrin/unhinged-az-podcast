@@ -1,0 +1,6 @@
+src
+.site-verify.json
+.git
+.env.local
+*.bak
+**/*.bak

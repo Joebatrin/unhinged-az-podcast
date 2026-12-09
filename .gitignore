@@ -1,0 +1,5 @@
+.vercel
+.env*
+*.bak
+.site-verify/
+.site-verify.json
