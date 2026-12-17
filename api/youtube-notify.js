@@ -42,6 +42,32 @@ async function isChannelsPublicVideo(videoId) {
   return String(data.author_url || '').toLowerCase().endsWith(CHANNEL_HANDLE.toLowerCase());
 }
 
+
+function decode(t) {
+  return t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+}
+
+// The routine's cloud sandbox cannot reach youtube.com (12/16/2026, Episode 9), so this
+// function, which can, reads the title and description from the channel feed and hands
+// them over in the fire text. Failure here never blocks the fire.
+async function feedFacts(videoId) {
+  try {
+    const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`);
+    if (!r.ok) return '';
+    const xml = await r.text();
+    const entry = xml.split('<entry>').find((x) => x.includes(`<yt:videoId>${videoId}</yt:videoId>`));
+    if (!entry) return '';
+    const title = decode(tag(entry, 'title'));
+    const published = tag(entry, 'published');
+    const dm = entry.match(/<media:description>([\s\S]*?)<\/media:description>/);
+    const description = dm ? decode(dm[1]).trim().slice(0, 4000) : '';
+    return `\nTITLE: ${title}\nPUBLISHED: ${published}\nTHUMBNAIL: https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg\nDESCRIPTION:\n${description}`;
+  } catch (e) {
+    console.error('youtube-notify: feed facts failed', e && e.message);
+    return '';
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method === 'GET') {
     const q = req.query || {};
@@ -85,6 +111,7 @@ export default async function handler(req, res) {
     return res.status(500).send('');
   }
 
+  const facts = await feedFacts(videoId);
   const r = await fetch(url, {
     method: 'POST',
     headers: {
@@ -93,7 +120,7 @@ export default async function handler(req, res) {
       'anthropic-version': '2023-06-01',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ text: `New YouTube upload on THE Unhinged AZ channel. video_id=${videoId} https://www.youtube.com/watch?v=${videoId}` }),
+    body: JSON.stringify({ text: `New YouTube upload on THE Unhinged AZ channel. video_id=${videoId} https://www.youtube.com/watch?v=${videoId}${facts}` }),
   });
   if (!r.ok) {
     console.error('youtube-notify: routine fire failed', r.status, (await r.text()).slice(0, 300));

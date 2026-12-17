@@ -13,6 +13,7 @@ Usage:
 import datetime
 import html
 import json
+import re
 import pathlib
 import subprocess
 import sys
@@ -44,6 +45,19 @@ if SHOW_ADS:
 PRESENT = '<div class="present"><div class="wrap"><a class="ad ad-strip" href="get-unhinged.html#advertise"><small>Presenting sponsor &middot; spot 6, on every page</small><b>THE Unhinged AZ Podcast is presented by your business</b><span>Advertise on the show</span></a></div></div>'
 
 GUESTS = {
+    "physicianmoms": {
+        "biz": "Physician Moms",
+        "who": "Dr. Sarah Akunji and Dr. Lisa Stoneking, the doctors behind Physician Moms.",
+        "short": "Medical-grade skincare and sunscreen, safe and effective for kids and families.",
+        "links": [("Visit Physician Moms", "https://physicianmoms.org"), ("Instagram", "https://www.instagram.com/physicianmoms"), ("Facebook", "https://www.facebook.com/physicianmoms")],
+        "story": [
+            "Dr. Sarah Akunji and Dr. Lisa Stoneking are the doctors behind Physician Moms, a skincare brand that makes safe, effective, medical-grade skincare and sunscreen for kids and families.",
+            "They talk about what life looks like as doctors and as moms, and what it took to build a brand of their own.",
+            "They also share a few unhinged moments along the way.",
+        ],
+        "helps": ["Shop medical-grade skincare and sunscreen at physicianmoms.org", "Follow Physician Moms on Instagram and Facebook", "Share the episode with a mom who needs a laugh"],
+        "quote": "We really wanted something clean.",
+    },
     "dent-busters": {
         "biz": "Dent Busters",
         "who": "Justin and Michael, Tucson auto body and paintless dent repair.",
@@ -75,7 +89,7 @@ GUESTS = {
         "biz": "Team Lizzie Bell",
         "who": "Sheila Chonis, Realtor and connector since 1986.",
         "short": "Gift cards, care bags and resources for Tucson families in the first 72 hours after a child's fragile diagnosis.",
-        "links": [("Visit Team Lizzie Bell", "https://www.teamlizziebell.org/"), ("Autumn Tea tickets", "https://john-p-bell-family-foundation.square.site/arizona-inn-autumn-tea"), ("Sheila Chonis", "https://www.sheilachonis.com")],
+        "links": [("Visit Team Lizzie Bell", "https://www.teamlizziebell.org/"), ("Sheila Chonis", "https://www.sheilachonis.com")],
         "offer": "<b>The Autumn Tea at the Arizona Inn</b>, Sunday, November 8, 2 to 4 PM.",
         "story": [
             "Sheila has sold Tucson real estate for 40 years. A year ago she turned it into a second act as a matchmaker: she interviews agents, lenders and businesses anywhere in the world and hands off a name only when the fit is right.",
@@ -220,13 +234,14 @@ def head(title, desc, path, extra="", day=False, image="assets/hero-sign.jpg", o
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Graduate&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=43">
+<link rel="stylesheet" href="site.css?v=46">
 {extra}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="sky" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html" aria-label="THE Unhinged AZ Podcast, home"><img src="assets/logo-sign-sm.jpg" alt="THE Unhinged AZ Podcast neon sign logo" width="73" height="52"><span>THE Unhinged<b>AZ Podcast</b></span></a>
+  <div class="lang lang-hdr" data-lang></div>
   <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu">&#9776;</button>
   <nav class="nav" id="nav" aria-label="Main">
     {''.join(f'<a href="{h}"' + (' aria-current="page"' if h == path else '') + f'>{t}</a>' for h, t in NAV)}
@@ -261,6 +276,7 @@ def foot():
 <script src="agent.js?v=1" defer></script>
 <script src="cookie-consent.js?v=2" defer></script>
 <script src="accessibility-widget.js?v=1" defer></script>
+<script src="translate.js?v=1" defer></script>
 </body>
 </html>
 """
@@ -412,6 +428,9 @@ def wishes():
 
 
 def tea():
+    # The Autumn Tea ended November 8, 2026 and site.js already hides it; leave it out of the build once it has passed so no dead ticket link ships.
+    if datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-7))) > datetime.datetime(2026, 11, 8, 16, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=-7))):
+        return ""
     return """<section class="day" data-until="2026-11-08T16:00:00-07:00"><div class="wrap">
   <div class="cause reveal">
     <div>
@@ -471,7 +490,7 @@ def feature_block(ep):
     <img src="assets/ep-{ep['id']}.jpg" alt="{e(ep['guest'])} on THE Unhinged AZ Podcast" loading="eager" width="1280" height="720">
     <span class="play"><b></b></span><span class="num new">New episode</span>
   </button>
-  <div class="feat-cap"><div><div class="meta">Episode {ep['num']} &middot; {nice_date(ep['date'])} &middot; {ep['minutes']} min</div><h3>{e(ep['business'])}</h3></div>
+  <div class="feat-cap"><div><div class="meta">Episode {ep['num']} &middot; {nice_date(ep['date'])} &middot; {ep['minutes']} min</div><h3>{e(ep['business'])}</h3><p>{e(ep['line'])}</p></div>
   <div class="links"><button data-play="{ep['id']}" data-title="{e(title)}">Watch now</button><a href="guests.html#{ep['slug']}">Meet the guest</a></div></div>
 </div>"""
 
@@ -594,7 +613,7 @@ def spot_html(ep, tag="article", anchor=True):
     <p class="kicker">Episode {ep['num']} &middot; {nice_date(ep['date'])}</p>
     <h2>{e(g['biz'])}</h2><p class="who" style="font:600 15px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)">{e(g['who'])}</p>
     {''.join(f'<p>{e(p)}</p>' for p in g['story'])}
-    <blockquote>&ldquo;{e(g['quote'])}&rdquo;</blockquote>
+    {f"<blockquote>&ldquo;{e(g['quote'])}&rdquo;</blockquote>" if g['quote'] else ''}
     <p style="margin-bottom:8px"><b>How to support them</b></p>
     <ul>{''.join(f'<li>{e(h)}</li>' for h in g['helps'])}</ul>
     {offer}{books}
@@ -668,7 +687,7 @@ def build_about():
     body = """
 <section class="phero"><div class="wrap">
   <p class="kicker">About the show</p>
-  <h1>Shining a light<em>on Arizona.</em></h1>
+  <h1 class="inl">Shining a light <em>on Arizona.</em></h1>
   <p class="lead">THE Unhinged AZ Podcast was created to showcase the stories of the small businesses, nonprofits and people in Arizona's communities, and to be a pillar of support for them. The guests are business owners, entrepreneurs, creators, community leaders and local personalities. The questions are about what they built, what went wrong, what went right, and everything in between.</p>
 """ + (ad_banner("About page banner", 5) if SHOW_ADS else "") + """
 </div></section>
@@ -735,9 +754,9 @@ def build_form():
     <div class="facts" style="grid-template-columns:1fr;margin-top:26px">
       <div><b>Be a guest</b>Tell the story behind what you built. Guests get an episode, a spotlight on this site with links to their business, and a push from the show.</div>
       <div><b>Nominate someone</b>Know a business owner or a cause Arizona should hear about? Send their name and why.</div>
-      <div><b>Advertise</b>Showcase your business during the podcast. Chris will send the current advertising packages.</div>
+      <div><b>Advertise</b>Showcase your business during the podcast. Chris will send the current advertising&nbsp;packages.</div>
     </div>
-    <p style="margin-top:22px">Prefer email? Write to <a href="mailto:{EMAIL}">{EMAIL}</a> and Chris will get back to you.</p>
+    <p style="margin-top:22px">Prefer email? Chris will get back to you if you write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   </div>
   <div>
   <form class="form getu" novalidate>
@@ -803,6 +822,23 @@ def sync():
     return new
 
 
+def keep_last_words(html_text):
+    """Tie the last two words of every paragraph, list item and quote with a no-break space, so a line never ends on one word alone."""
+    def tie(m):
+        inner = m.group(3)
+        pos, in_tag = [], False
+        for i, ch in enumerate(inner):
+            if ch == "<": in_tag = True
+            elif ch == ">": in_tag = False
+            elif ch == " " and not in_tag: pos.append(i)
+        if not pos: return m.group(0)
+        i = pos[-1]
+        inner = inner[:i] + "&nbsp;" + inner[i + 1:]
+        inner = re.sub(r"(\S+) (\S*@\S+)", r"\1&nbsp;\2", inner)
+        return "<%s%s>%s</%s>" % (m.group(1), m.group(2), inner, m.group(1))
+    return re.sub(r"<(p|li|blockquote)((?:\s[^>]*)?)>(.*?)</\1>", tie, html_text, flags=re.S)
+
+
 if __name__ == "__main__":
     if "--sync" in sys.argv:
         sync()
@@ -819,7 +855,7 @@ if __name__ == "__main__":
     for ep in EPISODES:
         pages[ep_page(ep)] = build_episode(ep, EPISODES)
     for name, text in pages.items():
-        (ROOT / name).write_text(text, encoding="utf-8")
+        (ROOT / name).write_text(keep_last_words(text) if name.endswith(".html") else text, encoding="utf-8")
         print("wrote", name)
     (ROOT / "sitemap.xml").write_text(sitemap(list(pages), EPISODES), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots(), encoding="utf-8")
