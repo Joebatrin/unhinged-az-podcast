@@ -4,3 +4,5 @@ src
 .env.local
 *.bak
 **/*.bak
+.github
+__pycache__
