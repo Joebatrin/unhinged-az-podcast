@@ -47,11 +47,11 @@ PRESENT = '<div class="present"><div class="wrap"><a class="ad ad-strip" href="g
 GUESTS = {
     "physicianmoms": {
         "biz": "Physician Moms",
-        "who": "Dr. Sarah Akunji and Dr. Lisa Stoneking, the doctors behind Physician Moms.",
+        "who": "Dr. Sarah Akhunji and Dr. Lisa Stoneking, the doctors behind Physician Moms.",
         "short": "Medical-grade skincare and sunscreen, safe and effective for kids and families.",
         "links": [("Visit Physician Moms", "https://physicianmoms.org"), ("Instagram", "https://www.instagram.com/physicianmoms"), ("Facebook", "https://www.facebook.com/physicianmoms")],
         "story": [
-            "Dr. Sarah Akunji and Dr. Lisa Stoneking are the doctors behind Physician Moms, a skincare brand that makes safe, effective, medical-grade skincare and sunscreen for kids and families.",
+            "Dr. Sarah Akhunji and Dr. Lisa Stoneking are the doctors behind Physician Moms, a skincare brand that makes safe, effective, medical-grade skincare and sunscreen for kids and families.",
             "They talk about what life looks like as doctors and as moms, and what it took to build a brand of their own.",
             "They also share a few unhinged moments along the way.",
         ],
